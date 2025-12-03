@@ -9,6 +9,10 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 20px;
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 1;
 }
 
 .header__logo {
@@ -51,16 +55,33 @@ button:hover {
 .about__sun-image {
     width: 100px;
     height: 100px;
-    padding-bottom: 180px;
+    animation: rotation 10s linear infinite;
+    position: absolute
 }
 
+@keyframes rotation {
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+.orb-canvas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+}
 .about {
+    position: relative;
     display: flex;
     justify-content: space-around;
     align-items: center;
     padding-bottom: 115px;
     padding-top: 115px;
-    background: url('img/backspace.png') no-repeat;
+    background: url('/img/backspace.png') no-repeat;
     background-position: center;
     background-size: cover;
 }
@@ -129,7 +150,7 @@ button:hover {
     margin-bottom: 15px;
 }
 
-.form input{
+.form input, .form select {
     font-size: 18px;
     height: 60px;
     padding: 0 20px 0 20px;
@@ -137,12 +158,10 @@ button:hover {
     border: none;
 }
 
-.form select {
-    font-size: 18px;
-    height: 60px;
-    padding: 0 20px 0 20px;
-    border-radius: 15px;
-    border: none;
+button:hover {
+    background-color: #f6980c;
+    box-shadow: 0 16px 36px rgba(246 152 12 / 20%);
+    transition: background-color 0.3s ease-in;
 }
 
 .form__submit {
@@ -168,7 +187,7 @@ footer {
 .footer__container {
     display: flex;
     justify-content: center;
-    align-content: center;
+    align-items: center;
 }
 
 .footer__copyright {
@@ -194,4 +213,75 @@ footer {
 
 .footer__links a {
     margin-bottom: 15px;
+}
+
+/* Планшеты */
+@media (max-width: 1024px) {
+    .about {
+        padding: 115px 20px;
+    }
+
+    .about h1 {
+        font-size: 36px;
+        line-height: 40px;
+    }
+
+    .about__image {
+        width: 280px;
+    }
+
+    .about__sun-image {
+        width: 75px;
+        height: 75px;
+    }
+}
+
+/* Мобильные устройства */
+@media (max-width: 720px) {
+    header {
+        padding: 10px;
+    }
+
+    .header__logo {
+        height: 20px;
+    }
+
+    header a {
+        margin-right: 10px;
+    }
+
+    .about {
+        flex-direction: column-reverse;
+        padding: 50px 10px;
+    }
+
+    .about h1 {
+        font-size: 36px;
+        line-height: 40px;
+    }
+
+    .about__image {
+        width: 280px;
+    }
+
+    .about__sun-image {
+        width: 75px;
+        height: 75px;
+    }
+
+    .form {
+        padding: 50px 10px;
+    }
+
+    .form h1 {
+        font-size: 36px;
+    }
+
+    footer {
+        padding: 50px 10px;
+    }
+
+    .footer__container {
+        flex-direction: column;
+    }
 }
